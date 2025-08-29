@@ -1,6 +1,6 @@
 # Convert WAV to ALAC/FLAC and Migrate Metadata
 
-This script converts [Bleep](https://bleep.com)'s 24-bit WAVE files to FLAC/ALAC format and transfers metadata from corresponding FLAC/MP3 files.
+This script converts [Bleep](https://bleep.com)'s 24-bit WAVE files to FLAC/ALAC format and transfers metadata from corresponding FLAC/MP3 files. Since FLAC and ALAC support high-resolution formats (24-bit/192 kHz and beyond), this tool allows you to leverage that fidelity while also benefiting from significant file size reduction.
 
 ## Usage
 
@@ -20,8 +20,8 @@ python3 bleep-hires-convert.py <wave_folder> <metadata_folder> <flac|alac>
 ## Prerequisites
 
 - Python 3.7+
-- mutagen
 - ffmpeg
+- mutagen
 
 ## Installation
 
