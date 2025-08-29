@@ -1,41 +1,40 @@
-# Transfer and Convert Audio Metadata from Bleep Wav files
-This script transfers metadata from Bleep Wav files to their corresponding FLAC files. It also converts the metadata to a more readable format.
+# Convert WAV to ALAC/FLAC and Migrate Metadata
+
+This script converts [Bleep](https://bleep.com)'s 24-bit WAVE files to FLAC/ALAC format and transfers metadata from corresponding FLAC/MP3 files.
 
 ## Usage
-To use the script, you need to provide two arguments: the path to the Bleep Wav folder and the path to the FLAC folder. For example:
 
-```
-./transfer_metadata.sh /path/to/bleep_wav /path/to/flac
-```
+Users need to download both the 24-bit Hi-Res WAVE files and a FLAC or MP3 version of a music release from Bleep.
 
-The script will iterate through all .wav files in the Bleep Wav folder and check if there is a corresponding .flac file. If there is, it will extract the metadata from the .flac file and apply it to the .wav file. The script will also convert the metadata to a more readable format.
+To use the script, provide three arguments:
+- The path to the Bleep WAV folder (source audio for conversion)
+- The path to the FLAC/MP3 folder (source metadata for converted audio)  
+- The desired final lossless format: ```flac``` or ```alac```
+
+Converted files will appear in a ```converted``` folder in the same directory as ```bleep-hires-convert.py```.
+
+```bash
+python3 bleep-hires-convert.py <wave_folder> <metadata_folder> <flac|alac>
+```
 
 ## Prerequisites
-- Bash
-- ffmpeg
-- jq
-- Python (for flac_metadata.py)
+
+- Python 3.7+
 - mutagen
+- ffmpeg
 
 ## Installation
-1. Clone the repository to your local machine.
-2. Open a terminal and navigate to the cloned repository directory.
-3. Run the following command to install the required Python packages:
 
-```
-pip install -r requirements.txt
-```
+1. Clone the repository to your local machine
+2. Open a terminal and navigate to the cloned repository directory
+3. Install the required Python packages:
 
-4. Make the script executable:
-
-```
-chmod +x transfer_metadata.sh
+```bash
+pip3 install -r requirements.txt
 ```
 
-5. Run the script:
+4. Run the script, replacing the paths with your actual download locations and choosing either ```flac``` or ```alac```:
 
+```bash
+python3 bleep-hires-convert.py '/path/to/bleep_wav' '/path/to/bleep_flac' flac
 ```
-./convert_to_alac.sh /path/to/bleep_flac /path/to/bleep_wav
-```
-
-##
